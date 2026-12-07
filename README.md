@@ -83,15 +83,15 @@ traffic analysis and Linux hardening. Looking for an internship, apprenticeship 
 | --- | --- | --- |
 | [financial-api](https://github.com/KlebersonDuarte/financial-api) | Simulated wallet: transactions, row locking against double spending, weighted average price, RFC 9457 errors | Java 21, Spring Boot, PostgreSQL, Flyway |
 | [appointments-api](https://github.com/KlebersonDuarte/appointments-api) | Scheduling with no double booking, guaranteed by the service and a partial unique index | Python, FastAPI, SQLAlchemy, PostgreSQL |
-| [AuthenticationSystem](https://github.com/KlebersonDuarte/AuthenticationSystem) | Email verification, password reset with single-use tokens, rate limiting, JWT in HttpOnly cookies | React, TypeScript, Node.js, MySQL |
-| [weather-currency-api](https://github.com/KlebersonDuarte/weather-currency-api) | Aggregator with a two-level cache, request coalescing and honest 502/504 errors | Node.js 22, Express |
+| [AuthenticationSystem](https://github.com/KlebersonDuarte/AuthenticationSystem) | Email verification, password reset with single-use tokens, rate limiting, no account enumeration, JWT in HttpOnly cookies | React, TypeScript, Node.js, MySQL |
+| [weather-currency-api](https://github.com/KlebersonDuarte/weather-currency-api) | Aggregator with an in-memory TTL cache, request coalescing and honest 502/504 errors | Node.js 22, Express |
 | [ShortURL](https://github.com/KlebersonDuarte/ShortURL) | URL shortener with a full Docker stack and a CI smoke test | Node.js, PostgreSQL, Next.js |
 
 **Security, networking and infrastructure**
 
 | Project | What it shows | Stack |
 | --- | --- | --- |
-| [linux-hardening-lab](https://github.com/KlebersonDuarte/linux-hardening-lab) | Ubuntu hardening (SSH, firewall, fail2ban, auditd, kernel) with an idempotence test in CI | Ansible, Docker, Hyper-V |
+| [linux-hardening-lab](https://github.com/KlebersonDuarte/linux-hardening-lab) | Ubuntu hardening (SSH, firewall, fail2ban, auditd, kernel) with an idempotence test in CI | Ansible, Docker |
 | [secscan](https://github.com/KlebersonDuarte/secscan) | Defensive host audit: open ports, HTTP security headers, TLS certificates | Python, asyncio |
 | [net-scanner](https://github.com/KlebersonDuarte/net-scanner) | Subnet discovery and port scanning with a scope guard, JSON/CSV reports | Python, asyncio |
 | [pcap-analyzer](https://github.com/KlebersonDuarte/pcap-analyzer) | Detects port scans, ARP spoofing, DNS anomalies and cleartext credentials | Python, scapy |
@@ -100,9 +100,9 @@ traffic analysis and Linux hardening. Looking for an internship, apprenticeship 
 
 | Project | What it shows | Stack |
 | --- | --- | --- |
-| [mini-engine](https://github.com/KlebersonDuarte/mini-engine) | 2D engine core with Python behaviour embedded through pybind11 | C++, raylib, CMake |
-| [diskscope](https://github.com/KlebersonDuarte/diskscope) | Read-only storage analyzer with duplicate detection | Python |
-| [char-rnn](https://github.com/KlebersonDuarte/char-rnn) · [q-learning-jump](https://github.com/KlebersonDuarte/q-learning-jump) · [evo-ai-agent](https://github.com/KlebersonDuarte/evo-ai-agent) | A character-level RNN, Q-learning and a genetic algorithm written without ML frameworks | Python |
+| [mini-engine](https://github.com/KlebersonDuarte/mini-engine) | 2D engine prototype that embeds Python through pybind11 | C++, raylib, CMake |
+| [diskscope](https://github.com/KlebersonDuarte/diskscope) | Storage analyzer with duplicate detection and safe cleanup | Python |
+| [char-rnn](https://github.com/KlebersonDuarte/char-rnn) · [q-learning-jump](https://github.com/KlebersonDuarte/q-learning-jump) · [evo-ai-agent](https://github.com/KlebersonDuarte/evo-ai-agent) | A character-level RNN, Q-learning and a genetic algorithm written without ML libraries | Python |
 
 ## 📊 GitHub Stats
 
