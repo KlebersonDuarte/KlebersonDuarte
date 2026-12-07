@@ -1,6 +1,13 @@
 ## 👋 About me
 
-Systems Development student building projects across web, backend and embedded systems.
+Systems Development student (ETEC Lauro Gomes, São Bernardo do Campo, Brazil) focused on **back-end**, **security** and **networking**.
+I build REST APIs in Java, Python and Node.js with automated tests, Docker and CI, and defensive tools for network scanning,
+traffic analysis and Linux hardening. Looking for an internship, apprenticeship or junior role.
+
+- 🔧 Back-end: Spring Boot, FastAPI, Node.js/Express, PostgreSQL, MySQL
+- 🛡️ Security & networking: port scanning, TLS and HTTP header audits, pcap analysis, Ansible hardening
+- 🧪 The back-end and security projects ship with automated tests, and most run them in GitHub Actions
+- 📚 Currently studying: AWS, Azure, Kubernetes and messaging (Kafka, RabbitMQ)
 
 ---
 
@@ -20,6 +27,7 @@ Systems Development student building projects across web, backend and embedded s
   <img src="https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5" />
   <img src="https://img.shields.io/badge/css3-%231572B6.svg?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3" />
   <img src="https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E" alt="JavaScript" />
+  <img src="https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
   <img src="https://img.shields.io/badge/c%23-%23239120.svg?style=for-the-badge&logo=csharp&logoColor=white" alt="C#" />
   <img src="https://img.shields.io/badge/c++-%2300599C.svg?style=for-the-badge&logo=c%2B%2B&logoColor=white" alt="C++" />
   <img src="https://img.shields.io/badge/java-%23ED8B00.svg?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java" />
@@ -31,7 +39,12 @@ Systems Development student building projects across web, backend and embedded s
 **Frameworks & Libraries**
 
 <div align="center">
+  <img src="https://img.shields.io/badge/spring%20boot-%236DB33F.svg?style=for-the-badge&logo=springboot&logoColor=white" alt="Spring Boot" />
+  <img src="https://img.shields.io/badge/FastAPI-005571?style=for-the-badge&logo=fastapi" alt="FastAPI" />
+  <img src="https://img.shields.io/badge/node.js-6DA55F?style=for-the-badge&logo=node.js&logoColor=white" alt="Node.js" />
+  <img src="https://img.shields.io/badge/express.js-%23404d59.svg?style=for-the-badge&logo=express&logoColor=%2361DAFB" alt="Express" />
   <img src="https://img.shields.io/badge/react-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB" alt="React" />
+  <img src="https://img.shields.io/badge/Next-black?style=for-the-badge&logo=next.js&logoColor=white" alt="Next.js" />
   <img src="https://img.shields.io/badge/.NET-5C2D91?style=for-the-badge&logo=.net&logoColor=white" alt=".NET" />
   <img src="https://img.shields.io/badge/laravel-%23FF2D20.svg?style=for-the-badge&logo=laravel&logoColor=white" alt="Laravel" />
   <img src="https://img.shields.io/badge/JWT-black?style=for-the-badge&logo=JSON%20web%20tokens" alt="JWT" />
@@ -56,15 +69,40 @@ Systems Development student building projects across web, backend and embedded s
   <img src="https://img.shields.io/badge/git-%23F05033.svg?style=for-the-badge&logo=git&logoColor=white" alt="Git" />
   <img src="https://img.shields.io/badge/github-%23121011.svg?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
   <img src="https://img.shields.io/badge/docker-%230db7ed.svg?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" />
+  <img src="https://img.shields.io/badge/github%20actions-%232671E5.svg?style=for-the-badge&logo=githubactions&logoColor=white" alt="GitHub Actions" />
+  <img src="https://img.shields.io/badge/linux-FCC624?style=for-the-badge&logo=linux&logoColor=black" alt="Linux" />
+  <img src="https://img.shields.io/badge/ansible-%231A1918.svg?style=for-the-badge&logo=ansible&logoColor=white" alt="Ansible" />
   <img src="https://img.shields.io/badge/-Arduino-00979D?style=for-the-badge&logo=Arduino&logoColor=white" alt="Arduino" />
 </div>
 
-## 📌 Top Repositories
+## 📌 Featured projects
 
-**Coming soon**
-<div align="center">
+**Back-end and full-stack**
 
-</div>
+| Project | What it shows | Stack |
+| --- | --- | --- |
+| [financial-api](https://github.com/KlebersonDuarte/financial-api) | Simulated wallet: transactions, row locking against double spending, weighted average price, RFC 9457 errors | Java 21, Spring Boot, PostgreSQL, Flyway |
+| [appointments-api](https://github.com/KlebersonDuarte/appointments-api) | Scheduling with no double booking, guaranteed by the service and a partial unique index | Python, FastAPI, SQLAlchemy, PostgreSQL |
+| [AuthenticationSystem](https://github.com/KlebersonDuarte/AuthenticationSystem) | Email verification, password reset with single-use tokens, rate limiting, JWT in HttpOnly cookies | React, TypeScript, Node.js, MySQL |
+| [weather-currency-api](https://github.com/KlebersonDuarte/weather-currency-api) | Aggregator with a two-level cache, request coalescing and honest 502/504 errors | Node.js 22, Express |
+| [ShortURL](https://github.com/KlebersonDuarte/ShortURL) | URL shortener with a full Docker stack and a CI smoke test | Node.js, PostgreSQL, Next.js |
+
+**Security, networking and infrastructure**
+
+| Project | What it shows | Stack |
+| --- | --- | --- |
+| [linux-hardening-lab](https://github.com/KlebersonDuarte/linux-hardening-lab) | Ubuntu hardening (SSH, firewall, fail2ban, auditd, kernel) with an idempotence test in CI | Ansible, Docker, Hyper-V |
+| [secscan](https://github.com/KlebersonDuarte/secscan) | Defensive host audit: open ports, HTTP security headers, TLS certificates | Python, asyncio |
+| [net-scanner](https://github.com/KlebersonDuarte/net-scanner) | Subnet discovery and port scanning with a scope guard, JSON/CSV reports | Python, asyncio |
+| [pcap-analyzer](https://github.com/KlebersonDuarte/pcap-analyzer) | Detects port scans, ARP spoofing, DNS anomalies and cleartext credentials | Python, scapy |
+
+**Low level and AI from scratch**
+
+| Project | What it shows | Stack |
+| --- | --- | --- |
+| [mini-engine](https://github.com/KlebersonDuarte/mini-engine) | 2D engine core with Python behaviour embedded through pybind11 | C++, raylib, CMake |
+| [diskscope](https://github.com/KlebersonDuarte/diskscope) | Read-only storage analyzer with duplicate detection | Python |
+| [char-rnn](https://github.com/KlebersonDuarte/char-rnn) · [q-learning-jump](https://github.com/KlebersonDuarte/q-learning-jump) · [evo-ai-agent](https://github.com/KlebersonDuarte/evo-ai-agent) | A character-level RNN, Q-learning and a genetic algorithm written without ML frameworks | Python |
 
 ## 📊 GitHub Stats
 
