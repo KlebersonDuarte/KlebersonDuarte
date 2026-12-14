@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 190" width="1200" height="190" role="img" aria-label="Requisições passam pelo firewall, pela API, pelas regras de negócio e chegam ao banco; uma requisição maliciosa é bloqueada no firewall">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 190" width="1200" height="190" role="img" aria-label="Requests flow through a firewall, the API and business rules into the database; a malicious request is blocked at the firewall">
   <style>
     .box{fill:#111827;stroke:#334155;stroke-width:1.5}
     .hot{stroke:#A3E635}
@@ -24,28 +24,28 @@
   </circle>
 
   <rect x="40" y="56" width="150" height="60" rx="12" class="box"/>
-  <text x="115" y="92" class="t">cliente</text>
-  <text x="115" y="140" class="s">requisição HTTP</text>
+  <text x="115" y="92" class="t">client</text>
+  <text x="115" y="140" class="s">HTTP request</text>
 
   <rect x="290" y="56" width="150" height="60" rx="12" class="box"/>
   <path class="shield" d="M365 64l18 7v13c0 11-8 19-18 23-10-4-18-12-18-23V71z"/>
   <text x="365" y="92" class="t">firewall</text>
   <text x="365" y="140" class="s">rate limit · headers</text>
-  <text x="365" y="40" class="blocked">✕ bloqueado</text>
+  <text x="365" y="40" class="blocked">✕ blocked</text>
 
   <rect x="540" y="56" width="150" height="60" rx="12" class="box hot"/>
   <text x="615" y="92" class="t">API</text>
-  <text x="615" y="140" class="s">JWT · validação</text>
+  <text x="615" y="140" class="s">JWT · validation</text>
 
   <rect x="790" y="56" width="150" height="60" rx="12" class="box"/>
-  <text x="865" y="92" class="t">regras</text>
-  <text x="865" y="140" class="s">transação · lock</text>
+  <text x="865" y="92" class="t">rules</text>
+  <text x="865" y="140" class="s">transaction · lock</text>
 
   <g transform="translate(1050 52)">
     <path d="M0 10c0-6 80-6 80 0v48c0 6-80 6-80 0z" class="box"/>
     <ellipse cx="40" cy="10" rx="40" ry="8" class="box hot"/>
-    <text x="40" y="42" class="t">banco</text>
+    <text x="40" y="42" class="t" style="font-size:13px">database</text>
   </g>
   <text x="1090" y="140" class="s">PostgreSQL</text>
-  <text x="600" y="176" class="s" style="fill:#64748B">como eu penso um sistema: tudo que entra é verificado, e o que chega ao banco precisa estar certo</text>
+  <text x="600" y="176" class="s" style="fill:#64748B">everything that comes in is verified · everything that reaches the database has to be right</text>
 </svg>

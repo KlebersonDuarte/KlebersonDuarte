@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" role="img" aria-label="Kleberson Duarte: um radar varre uma rede de nós que acendem quando o feixe passa">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" role="img" aria-label="Kleberson Duarte: a radar sweeps a network of nodes that light up as the beam passes">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#0B0F14"/><stop offset="1" stop-color="#0F1A12"/>
@@ -33,15 +33,15 @@
   <rect width="1200" height="340" rx="18" fill="url(#bg)"/>
   <rect width="1200" height="340" rx="18" fill="url(#grid)"/>
 
-  <text x="72" y="96" class="tag">// SÃO BERNARDO DO CAMPO · SP</text>
+  <text x="72" y="96" class="tag">// SÃO BERNARDO DO CAMPO · BRAZIL</text>
   <text x="70" y="162" class="name">Kleberson Duarte<tspan class="accent">.</tspan></text>
   <g transform="translate(72 214)">
-    <text class="phrase">▸ construo APIs que não deixam o saldo ficar negativo</text>
-    <text class="phrase p2">▸ caço pacotes estranhos passando pela rede</text>
-    <text class="phrase p3">▸ escrevo redes neurais do zero, só com matemática</text>
-    <text class="phrase p4">▸ configuro servidores Linux por código, não por clique</text>
+    <text class="phrase">▸ building APIs that never let a balance go negative</text>
+    <text class="phrase p2">▸ hunting suspicious packets on the wire</text>
+    <text class="phrase p3">▸ writing neural networks from scratch, just math</text>
+    <text class="phrase p4">▸ configuring Linux servers as code, not clicks</text>
   </g>
-  <text x="72" y="284" class="foot">sistemas <tspan class="accent">◆</tspan> segurança <tspan class="accent">◆</tspan> inteligência artificial<tspan class="accent cursor"> _</tspan></text>
+  <text x="72" y="284" class="foot">systems <tspan class="accent">◆</tspan> security <tspan class="accent">◆</tspan> artificial intelligence<tspan class="accent cursor"> _</tspan></text>
 
   <circle cx="900" cy="170" r="150" fill="url(#glow)"/>
   <circle cx="900" cy="170" r="130" class="ring"/>
