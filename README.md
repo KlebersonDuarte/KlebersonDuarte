@@ -1,106 +1,83 @@
 <div align="center">
 
-<img src="./assets/banner.svg" width="100%" alt="Terminal com o nome Kleberson Duarte Santos e as áreas back-end, cibersegurança e inteligência artificial">
+<img src="./assets/hero.svg" width="100%" alt="Kleberson Duarte: sistemas, segurança e inteligência artificial">
 
-<br>
-
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-klebersonduarte-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/klebersonduarte)
-[![Email](https://img.shields.io/badge/Email-fale_comigo-22D3EE?style=flat-square&logo=gmail&logoColor=white)](mailto:klebersonduartesantos39@gmail.com)
-[![Instagram](https://img.shields.io/badge/Instagram-k3lller-A78BFA?style=flat-square&logo=instagram&logoColor=white)](https://instagram.com/k3lller)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-klebersonduarte-A3E635?style=for-the-badge&logo=linkedin&logoColor=0B0F14&labelColor=1E293B)](https://www.linkedin.com/in/klebersonduarte)
+[![Email](https://img.shields.io/badge/Email-manda_um_oi-FBBF24?style=for-the-badge&logo=gmail&logoColor=0B0F14&labelColor=1E293B)](mailto:klebersonduartesantos39@gmail.com)
+[![Instagram](https://img.shields.io/badge/Instagram-k3lller-A3E635?style=for-the-badge&logo=instagram&logoColor=0B0F14&labelColor=1E293B)](https://instagram.com/k3lller)
 
 </div>
 
-<img src="./assets/divider.svg" width="100%" alt="">
-
-### `$ whoami`
-
-Sou técnico em Desenvolvimento de Sistemas (ETEC Lauro Gomes) e moro em São Bernardo do Campo.
-Gosto de entender **como as coisas funcionam por baixo**: o pacote que passa pela rede, a transação que impede um saque duplo, o token que não pode vazar, o modelo que aprende a partir de números.
-
-Procuro **estágio, jovem aprendiz ou vaga júnior** em back-end, full-stack, infraestrutura, cibersegurança ou IA.
-
-```text
-kleberson@lab:~$ ls ~/interesses
-backend/   seguranca/   inteligencia-artificial/   cloud/   homelab/
-
-kleberson@lab:~$ cat ~/regra.txt
-se não tem teste, não está pronto.
-```
-
-<img src="./assets/divider.svg" width="100%" alt="">
-
-### `$ cat foco.txt`
+<img src="./assets/pulse.svg" width="100%" alt="">
 
 <table>
-  <tr>
-    <td width="33%" valign="top">
-      <h4>⚙️ Sistemas e back-end</h4>
-      APIs em Java/Spring, Python/FastAPI e Node.js com regras que precisam estar certas: dinheiro, agenda e autenticação. Tudo com testes e CI.
-    </td>
-    <td width="33%" valign="top">
-      <h4>🛡️ Cibersegurança</h4>
-      Varredura de portas e TLS, análise de pacotes, hardening de Linux por código. Estudando SOC, detecção e segurança de aplicações.
-    </td>
-    <td width="33%" valign="top">
-      <h4>🧠 Inteligência artificial</h4>
-      Redes neurais, RNN e Q-learning escritos do zero para entender a matemática; agora indo para PyTorch, LLMs e agentes.
-    </td>
-  </tr>
+<tr>
+<td width="68%" valign="top">
+
+### Oi, eu sou o Kleberson 👋
+
+Eu gosto de abrir as coisas para ver **como elas funcionam por dentro**.
+
+Numa API, isso quer dizer o que acontece quando duas pessoas sacam dinheiro no mesmo segundo. Na rede, quer dizer descobrir o que cada pacote está carregando. Na IA, quer dizer entender a conta que faz uma rede neural aprender, antes de usar qualquer biblioteca pronta.
+
+É por isso que, de vez em quando, eu escrevo do zero coisas que já existem: um interpretador, uma rede neural, um scanner de portas. Só para entender.
+
+</td>
+<td width="32%" align="center">
+
+<img src="./assets/copobot.svg" width="200" alt="copobot, o robozinho que dá nome a alguns dos meus projetos">
+<br><sub><code>copobot</code> · mascote não oficial</sub>
+
+</td>
+</tr>
 </table>
 
-<img src="./assets/divider.svg" width="100%" alt="">
+<img src="./assets/pulse.svg" width="100%" alt="">
 
-### `$ ls ~/stack`
+### 🧰 O que eu sei fazer
 
-**Linguagens**<br>
-<img src="https://skillicons.dev/icons?i=java,py,ts,js,php,cs,cpp,c&theme=dark" height="42" alt="Java, Python, TypeScript, JavaScript, PHP, C#, C++ e C">
+- ⚙️ **Back-end**: APIs REST em Java (Spring Boot), Python (FastAPI), Node.js e PHP, com autenticação, transações e testes que provam que as regras funcionam.
+- 🛡️ **Segurança e redes**: varredura de portas, análise de pacotes e certificados TLS, detecção de ataques em capturas de rede e hardening de Linux.
+- 🧠 **Inteligência artificial**: redes neurais, RNN, Q-learning e algoritmos genéticos escritos à mão em Python.
+- 📱 **Apps e front-end**: React, Next.js, Android em Java e React Native.
+- 🐳 **Infra**: Docker, CI no GitHub Actions e servidores configurados por código com Ansible.
 
-**Back-end, front-end e dados**<br>
-<img src="https://skillicons.dev/icons?i=spring,fastapi,nodejs,express,react,nextjs,postgres,mysql&theme=dark" height="42" alt="Spring, FastAPI, Node.js, Express, React, Next.js, PostgreSQL e MySQL">
+<img src="./assets/pipeline.svg" width="100%" alt="Requisições passando por firewall, API, regras de negócio e banco de dados; uma requisição maliciosa é bloqueada no firewall">
 
-**Infraestrutura e segurança**<br>
-<img src="https://skillicons.dev/icons?i=docker,githubactions,linux,ansible,nginx,bash,powershell,kali&theme=dark" height="42" alt="Docker, GitHub Actions, Linux, Ansible, Nginx, Bash, PowerShell e Kali Linux">
-
-**Estudando agora**<br>
-<img src="https://skillicons.dev/icons?i=azure,gcp,kubernetes,pytorch,sklearn&theme=dark" height="42" alt="Azure, Google Cloud, Kubernetes, PyTorch e scikit-learn">
-
-<img src="./assets/divider.svg" width="100%" alt="">
-
-### `$ ls ~/projetos`
-
-| Projeto | O que ele prova | Stack |
-|---|---|---|
-| 💰 **financial-api** | carteira simulada em que cada operação é uma transação e saques simultâneos não deixam o saldo negativo · 33 testes | Java 21 · Spring Boot · PostgreSQL |
-| 📅 **appointments-api** | agenda que bloqueia horário duplicado duas vezes, no serviço e no banco; 10 requisições simultâneas, só 1 vence · 42 testes | Python · FastAPI · PostgreSQL |
-| 🔐 **[AuthenticationSystem](https://github.com/KlebersonDuarte/AuthenticationSystem)** | login com verificação de e-mail, reset de senha com token de uso único e sessões derrubadas ao trocar a senha · 40 testes | React · Node.js · MySQL |
-| 🐧 **linux-hardening-lab** | servidor Linux endurecido por código (SSH, firewall, fail2ban, auditd), com teste de idempotência no CI | Ansible · Docker |
-| 🔎 **secscan · net-scanner · pcap-analyzer** | auditoria de portas e TLS, descoberta de rede com trava de escopo, detecção de varredura e ARP spoofing em capturas | Python · scapy |
-| 🧩 **copobot-lang** | interpretador de uma linguagem com palavras-chave em português, do lexer ao interpretador | Python |
-| 🧠 **copobot-ai-lab · char-rnn · q-learning-jump** | redes neurais, RNN e aprendizado por reforço escritos sem nenhuma biblioteca, só Python e matemática | Python puro |
-
-<sub>A maior parte dos repositórios está privada enquanto termino a documentação. Mostro o código com prazer numa entrevista.</sub>
-
-<img src="./assets/divider.svg" width="100%" alt="">
-
-### `$ tail -f agora.log`
-
-```text
-[estudando ] Microsoft Azure (AZ-900) · Google Cloud · Kubernetes
-[estudando ] machine learning com PyTorch e modelos de linguagem
-[próximo   ] laboratório de SOC com Wazuh e Suricata no Hyper-V
-[próximo   ] agente de IA com ferramentas conectado às minhas APIs
-```
-
-<img src="./assets/divider.svg" width="100%" alt="">
+### 🛠️ Minha stack
 
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/KlebersonDuarte/KlebersonDuarte/output/snake-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/KlebersonDuarte/KlebersonDuarte/output/snake.svg">
-  <img alt="Animação de uma cobra percorrendo o gráfico de contribuições do GitHub" src="https://raw.githubusercontent.com/KlebersonDuarte/KlebersonDuarte/output/snake.svg">
-</picture>
+<img src="https://skillicons.dev/icons?i=java,py,ts,js,php,cs,cpp,c&perline=8" height="46" alt="Java, Python, TypeScript, JavaScript, PHP, C#, C++ e C"><br>
+<img src="https://skillicons.dev/icons?i=spring,fastapi,nodejs,express,react,nextjs,tailwind,androidstudio&perline=8" height="46" alt="Spring, FastAPI, Node.js, Express, React, Next.js, Tailwind e Android Studio"><br>
+<img src="https://skillicons.dev/icons?i=postgres,mysql,docker,githubactions,linux,ansible,nginx,kali&perline=8" height="46" alt="PostgreSQL, MySQL, Docker, GitHub Actions, Linux, Ansible, Nginx e Kali Linux"><br>
+<img src="https://skillicons.dev/icons?i=git,github,bash,powershell,vscode&perline=8" height="46" alt="Git, GitHub, Bash, PowerShell e VS Code">
 
-<sub>Cada projeto tem README de como rodar, testes automatizados e uma lista honesta de limitações conhecidas.</sub>
+</div>
+
+<img src="./assets/pulse.svg" width="100%" alt="">
+
+### 🏆 Conquistas desbloqueadas
+
+| | |
+|---|---|
+| 🧩 **Inventei uma linguagem** | `copobot-lang` tem palavras-chave em português, lexer, parser e REPL |
+| 🧠 **Rede neural sem biblioteca** | MLP, RNN de caracteres e Q-learning só com Python e matemática |
+| 💰 **Saque duplo? Aqui não** | dois saques no mesmo segundo e o saldo continua certo |
+| 📅 **Um horário, um paciente** | 10 pedidos ao mesmo tempo para o mesmo horário e só 1 passa |
+| 🔐 **Trocou a senha, derrubou as sessões** | reset de senha que desconecta todo mundo que estava logado |
+| 🐧 **Servidor idempotente** | rodo o Ansible duas vezes e a segunda não muda nada |
+| 🕵️ **Pegou o ARP spoofing** | analisador que acha varredura de portas e spoofing numa captura |
+| 🎮 **Engine 2D** | C++ com raylib e scripts em Python embutidos |
+
+<img src="./assets/pulse.svg" width="100%" alt="">
+
+<div align="center">
+
+```text
+while (true) { entender(); quebrar(); consertar(); testar(); }
+```
+
+<sub>feito com terminal aberto e um pouco de teimosia</sub>
 
 </div>
