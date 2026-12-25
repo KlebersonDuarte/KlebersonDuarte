@@ -1,0 +1,54 @@
+name: Profile cards
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["tools/**", "tests/**", "assets/**", ".github/workflows/cards.yml"]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cards-${{ github.ref }}
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 -m unittest discover -s tests
+      - run: python3 tools/cards.py "$RUNNER_TEMP/cards"
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+  publish:
+    needs: test
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 tools/cards.py "$RUNNER_TEMP/cards"
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Update the cards branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch --depth 1 origin cards; then
+            git switch --force-create cards FETCH_HEAD
+          else
+            git switch --orphan cards
+          fi
+          cp "$RUNNER_TEMP"/cards/*.svg .
+          git add ./*.svg
+          git diff --cached --quiet && exit 0
+          git commit -m "chore: update profile cards"
+          git push origin cards
