@@ -2,6 +2,7 @@
 import math
 import re
 import sys
+from itertools import accumulate
 from pathlib import Path
 
 from fontTools.pens.svgPathPen import SVGPathPen
@@ -11,13 +12,14 @@ from fontTools.varLib.instancer import instantiateVariableFont
 
 ASSETS = Path(__file__).resolve().parent.parent / "assets"
 NIGHT, PLATFORM, RAIL, TEXT, MUTED, THREAT = "#0d1b2a", "#14283c", "#2b4a66", "#edf4f8", "#a5bbca", "#ff5d5d"
+TRAIN, RADIUS = 24, 26
 LINES = [
     ("Security", "#a8e05f", "shield", "linux kali ansible nginx apache"),
     ("AI", "#ffc44d", "network", "python pytorch sklearn fastapi"),
     ("Back-end", "#56b8ff", "braces", "java spring csharp dotnet nodejs nestjs php go rust cpp kafka"),
     ("Full stack", "#ff8a78", "window", "typescript javascript react nextjs angular tailwind flutter dart android"),
     ("Databases", "#4fe0c0", "cylinder", "postgresql sqlserver mysql redis"),
-    ("Cloud", "#bba3ff", "cloud", "azure gcp docker githubactions git"),
+    ("Cloud", "#bba3ff", "cloud", "azure gcp docker kubernetes githubactions git"),
 ]
 SHIELD = "M0-13C4-10 8-9 11-9V-1C11 7 6 12 0 15C-6 12-11 7-11-1V-9C-8-9-4-10 0-13Z"
 SIGNS = {
@@ -35,16 +37,20 @@ STYLE = """
 .train{fill:none;stroke:#edf4f8;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dashoffset:var(--parked)}
 .sign{fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .neuron{stroke:none;fill:#ffc44d}
-.packet{fill:none;stroke:#ff5d5d;stroke-width:4;stroke-linecap:round}
+.packet{fill:none;stroke:#ff5d5d;stroke-width:4.5;stroke-linecap:round}
+.halo{stroke:#0d1b2a;stroke-width:11}
 .alarm{fill:none;stroke:#ff5d5d;stroke-width:3;opacity:0;transform-box:fill-box;transform-origin:center}
 @media (prefers-reduced-motion:no-preference){
 .train{animation:ride var(--time) linear var(--wait) infinite}
 .neuron{animation:fire 2.4s ease-in-out infinite}
 .packet{animation:attack 7s linear infinite}
+.burst{animation:burst 7s linear infinite}
 .alarm{animation:alarm 7s ease-out infinite}
 }
-@keyframes ride{from{stroke-dashoffset:22}to{stroke-dashoffset:var(--end)}}
+@keyframes ride{from{stroke-dashoffset:var(--start)}to{stroke-dashoffset:var(--end)}}
 @keyframes fire{0%,45%,100%{opacity:.35}15%{opacity:1}}
+@keyframes burst{0%{opacity:0;transform:scale(1)}3%,56%{opacity:1;transform:scale(1)}59%{opacity:1;transform:scale(1.5)}64%,100%{opacity:0;transform:scale(.4)}}
+@keyframes alarm{0%,56%{opacity:0;transform:scale(.95)}58%{opacity:1;transform:scale(1)}74%,100%{opacity:0;transform:scale(1.35)}}
 """
 
 
@@ -83,33 +89,49 @@ def station(name, color, x, y, size):
             f'fill="{NIGHT}" stroke="{color}" stroke-width="2"/>' + icon(name, x - size / 2, y - size / 2, size))
 
 
-def length(points):
-    return sum(math.dist(a, b) for a, b in zip(points, points[1:]))
+def toward(start, end, distance):
+    share = min(distance, math.dist(start, end) / 2) / math.dist(start, end)
+    return start[0] + (end[0] - start[0]) * share, start[1] + (end[1] - start[1]) * share
 
 
-def rail(points, color):
-    path = "M" + "L".join(f"{x:g} {y:g}" for x, y in points)
-    return f'<path class="rail" stroke="{color}" d="{path}"/>'
+def rounded(points, radius):
+    corners = [point for index, point in enumerate(points) if not index or math.dist(point, points[index - 1]) > .5]
+    turns = [(toward(corner, before, radius), corner, toward(corner, after, radius))
+             for before, corner, after in zip(corners, corners[1:], corners[2:])]
+    show = "{0[0]:.1f} {0[1]:.1f}".format
+    path = "M" + show(corners[0]) + "".join(f"L{show(start)}Q{show(corner)} {show(end)}" for start, corner, end in turns) + "L" + show(corners[-1])
+    trace = [corners[0]]
+    for start, corner, end in turns:
+        trace += [tuple((1 - t) ** 2 * start[k] + 2 * t * (1 - t) * corner[k] + t * t * end[k] for k in (0, 1))
+                  for t in (step / 12 for step in range(13))]
+    return path, trace + [corners[-1]]
 
 
-def train(points, index, parked):
-    path = "M" + "L".join(f"{x:g} {y:g}" for x, y in points)
-    total = length(points)
-    return (f'<path class="train" stroke-dasharray="22 {total + 60:.0f}" d="{path}" style="--end:{-total - 30:.0f};'
-            f'--parked:{-total * parked:.0f};--time:{total / 95:.1f}s;--wait:{-index * 2.3:.1f}s"/>')
+def distances(trace):
+    return list(accumulate((math.dist(a, b) for a, b in zip(trace, trace[1:])), initial=0))
 
 
-def attack(points):
-    total, done, steps = length(points), 0, []
-    for index, point in enumerate(points):
-        done += math.dist(points[index - 1], point) if index else 0
-        steps.append(f"{done / total * 60:.1f}%{{transform:translate({point[0]:g}px,{point[1]:g}px);opacity:1}}")
-    x, y = points[-1]
-    gone = f"60.1%,100%{{transform:translate({x:g}px,{y:g}px);opacity:0}}"
-    alarm = "@keyframes alarm{0%,60%{opacity:0;transform:scale(.9)}61%{opacity:1}78%,100%{opacity:0;transform:scale(1.35)}}"
-    middle = points[1]
-    return (f"@keyframes attack{{{''.join(steps)}{gone}}}{alarm}.packet{{transform:translate({middle[0]:g}px,{middle[1]:g}px)}}",
-            '<path class="packet" d="M-6-6L6 6M6-6L-6 6"/>')
+def rail(points, color, radius=RADIUS):
+    return f'<path class="rail" stroke="{color}" d="{rounded(points, radius)[0]}"/>'
+
+
+def train(points, index, parked, radius=RADIUS):
+    path, trace = rounded(points, radius)
+    total = distances(trace)[-1]
+    period = TRAIN + total + 60
+    return (f'<path class="train" stroke-dasharray="{TRAIN} {total + 60:.1f}" d="{path}" style="--start:{period + TRAIN + 4:.1f};'
+            f'--end:{period - total - 30:.1f};--parked:{period - total * parked:.1f};--time:{total / 95:.1f}s;--wait:{-index * 2.3:.1f}s"/>')
+
+
+def attack(points, radius=RADIUS):
+    trace = rounded(points, radius)[1]
+    done = distances(trace)
+    steps = [f"{step / done[-1] * 56:.2f}%{{transform:translate({x:.1f}px,{y:.1f}px)}}" for step, (x, y) in zip(done, trace)]
+    x, y = trace[-1]
+    steps.append(f"100%{{transform:translate({x:.1f}px,{y:.1f}px)}}")
+    parked = trace[len(trace) // 3]
+    return (f"@keyframes attack{{{''.join(steps)}}}.packet{{transform:translate({parked[0]:.1f}px,{parked[1]:.1f}px)}}",
+            '<g class="packet"><g class="burst"><path class="halo" d="M-6-6L6 6M6-6L-6 6"/><path d="M-6-6L6 6M6-6L-6 6"/></g></g>')
 
 
 def sign(kind, color, x, y):
@@ -120,7 +142,7 @@ def sign(kind, color, x, y):
 def page(width, height, style, body):
     names = "; ".join(f"{name}: {tools.replace(' ', ', ')}" for name, _, _, tools in LINES)
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" role="img">'
-            f"<title>Kleberson Duarte, software developer. {names}</title><style>{STYLE}{style}</style>"
+            f"<title>Kleberson Duarte, full-stack developer. {names}</title><style>{STYLE}{style}</style>"
             f'<defs><clipPath id="card"><rect width="{width}" height="{height}" rx="16"/></clipPath></defs>'
             f'<g clip-path="url(#card)"><rect width="{width}" height="{height}" fill="{NIGHT}"/>{"".join(body)}</g></svg>')
 
@@ -138,7 +160,7 @@ def wide(bold, medium):
         rails.append(rail(points, color))
         trains.append(train(points, index, (.62, .86, .2, .97, .8, .3)[index]))
         if not index:
-            style, packet = attack([incoming[0], incoming[1], (enter - 8, lane - 8)])
+            style, packet = attack([*incoming[:2], (enter, lane), (hub - 27, lane)])
         stops += [sign(kind, color, 46, y), bold.draw(name, 78, y - 12, 19, color)]
         start = leave + reach + 34
         stops += [station(tool, color, start + step * 52, y, 34) for step, tool in enumerate(tools.split())]
@@ -147,7 +169,7 @@ def wide(bold, medium):
     gate = (f'<rect class="alarm" {pill}/><rect {pill} fill="{NIGHT}" stroke="{TEXT}" stroke-width="4"/>'
             f'<path fill="{TEXT}" d="{SHIELD}" transform="translate({hub} {middle - 1:g})"/>')
     head = [bold.draw("Kleberson Duarte", 38, 70, 54, TEXT),
-            medium.draw("Software developer in São Bernardo do Campo, Brazil", 40, 104, 21, MUTED)]
+            medium.draw("Full-stack developer", 40, 104, 21, MUTED)]
     return page(width, height, style, head + rails + trains + [packet, gate] + stops)
 
 
@@ -156,9 +178,9 @@ def narrow(bold, medium):
     rails, trains, stops = [], [], []
     for index, (name, color, _, tools) in enumerate(LINES):
         lane, y = first + (5 - index) * slot, top + index * gap
-        points = [(lane, 104), (lane, y - 10), (lane + 10, y), (width, y)]
-        rails.append(rail(points, color))
-        trains.append(train(points, index, .97))
+        points = [(lane, 104), (lane, y), (width, y)]
+        rails.append(rail(points, color, 10))
+        trains.append(train(points, index, .97, 10))
         if not index:
             style, packet = attack([(width + 10, 134), (180, 134), (90, 134)])
         stops.append(bold.draw(name, 72, y - 23, 17, color))
@@ -168,7 +190,7 @@ def narrow(bold, medium):
     gate = (f'<rect class="alarm" {pill}/><rect {pill} fill="{NIGHT}" stroke="{TEXT}" stroke-width="3.5"/>'
             f'<path fill="{TEXT}" d="{SHIELD}" transform="translate({center:g} 133.5) scale(.82)"/>')
     head = [bold.draw("Kleberson Duarte", 18, 48, 40, TEXT),
-            medium.draw("Software developer, Brazil", 19, 78, 19, MUTED)]
+            medium.draw("Full-stack developer", 19, 78, 19, MUTED)]
     return page(width, height, style, head + rails + trains + [packet, gate] + stops)
 
 

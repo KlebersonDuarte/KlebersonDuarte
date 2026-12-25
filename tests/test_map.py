@@ -24,6 +24,19 @@ class Map(unittest.TestCase):
             used = set(re.findall(r'url\(#([^)]+)\)|href="#([^"]+)"', code))
             self.assertEqual({a or b for a, b in used} - set(ids), set(), name)
 
+    def test_rails_and_trains_turn_with_curves(self):
+        for name in MAPS:
+            code = (ROOT / "assets" / name).read_text("utf-8")
+            paths = re.findall(r'<path class="(?:rail|train)"[^>]* d="([^"]+)"', code)
+            self.assertEqual(len(paths), 12, name)
+            self.assertTrue(all("Q" in path for path in paths), name)
+
+    def test_the_threat_moves_forward_without_jumps(self):
+        for name in MAPS:
+            steps = re.search(r"@keyframes attack\{(.+?)\}\}", (ROOT / "assets" / name).read_text("utf-8")).group(1)
+            times = [float(value) for value in re.findall(r"([\d.]+)%\{", steps)]
+            self.assertEqual(times, sorted(times), name)
+
     def test_readme_images_exist(self):
         paths = re.findall(r'(?:src|srcset)="\./([^"]+)"', (ROOT / "README.md").read_text("utf-8"))
         self.assertTrue(paths)
