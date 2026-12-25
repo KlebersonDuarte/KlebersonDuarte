@@ -1,6 +1,5 @@
 <picture>
-  <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="./assets/map-dark-narrow.svg">
-  <source media="(max-width: 600px)" srcset="./assets/map-light-narrow.svg">
+  <source media="(max-width: 600px)" srcset="./assets/map-narrow.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/map-dark.svg">
   <img src="./assets/map-light.svg" width="100%" alt="Kleberson Duarte, software developer in São Bernardo do Campo, Brazil. A transit map where each line is an area (back-end, AI, mobile and security) and each station is a project.">
 </picture>

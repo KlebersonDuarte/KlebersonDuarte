@@ -129,8 +129,12 @@ def label(text, x, y, place, size):
     }[place]()
 
 
-def draw_map(layout, theme):
-    c = THEMES[theme]
+def variables(theme):
+    return "".join(f"--{name}:{value};" for name, value in THEMES[theme].items())
+
+
+def draw_map(layout, theme=None):
+    c = THEMES[theme] if theme else {name: f"var(--{name})" for name in THEMES["light"]}
     width, height = layout["size"]
     names = ", ".join(s[0] for s in layout["stations"])
     css = [
@@ -140,6 +144,10 @@ def draw_map(layout, theme):
         "@keyframes arrival{0%{opacity:.75;transform:scale(1)}14%,100%{opacity:0;transform:scale(2.5)}}",
         "@media(prefers-reduced-motion:reduce){.train{animation:none;offset-distance:var(--stop)}.arrival{animation:none}}",
     ]
+    background = ""
+    if not theme:
+        css.append(f"svg{{{variables('light')}}}@media(prefers-color-scheme:dark){{svg{{{variables('dark')}}}}}")
+        background = f'<rect width="{width}" height="{height}" rx="20" fill="{c["hole"]}"/>'
     tracks, trains, halos, stops, labels, plates = [], [], [], [], [], []
     durations = {}
     for key, route in layout["routes"].items():
@@ -168,7 +176,7 @@ def draw_map(layout, theme):
     nx, ny, ns = layout["name"]
     about = "".join(f'<path d="{MEDIUM.path(t, x, y, layout["about_size"])}"/>' for x, y, t in layout["about"])
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img">'
-            f'<title>Kleberson Duarte, software developer. Transit map of projects: {names}</title><style>{"".join(css)}</style>'
+            f'<title>Kleberson Duarte, software developer. Transit map of projects: {names}</title><style>{"".join(css)}</style>{background}'
             f'<path d="{BOLD.path("Kleberson Duarte", nx, ny, ns)}" fill="{c["ink"]}"/><g fill="{c["muted"]}">{about}</g>'
             f'<g fill="none" stroke-width="{layout["stroke"]}" stroke-linejoin="round" stroke-linecap="round">{"".join(tracks)}</g>'
             f'{"".join(plates)}{"".join(halos)}{"".join(trains)}{"".join(stops)}<path d="{"".join(labels)}" fill="{c["ink"]}"/></svg>\n')
@@ -222,7 +230,7 @@ def write(name, content):
 
 for theme in THEMES:
     write(f"map-{theme}.svg", draw_map(WIDE, theme))
-    write(f"map-{theme}-narrow.svg", draw_map(NARROW, theme))
+write("map-narrow.svg", draw_map(NARROW))
 for link in ("Portfolio", "LinkedIn", "Email"):
     write(f"link-{link.lower()}.svg", draw_link(link))
 for line in LINES:
